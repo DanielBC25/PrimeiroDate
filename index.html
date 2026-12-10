@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Especial ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary: #e63946;
+            --primary-hover: #d62839;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #f1dce0;
+            --selected-bg: #fff5f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 480px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffe3e8;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .step-section {
+            margin-bottom: 24px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        #secao-comida {
+            display: none;
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-card {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .option-card:hover {
+            border-color: #ffb3c1;
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--selected-bg);
+            box-shadow: 0 6px 15px rgba(230, 57, 70, 0.12);
+        }
+
+        .option-emoji {
+            font-size: 1.9rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .option-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.25);
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        #ticket-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .ticket {
+            background: #fff;
+            border: 2px dashed #ffb3c1;
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin: 20px 0;
+            position: relative;
+            text-align: left;
+        }
+
+        .ticket-header {
+            text-align: center;
+            border-bottom: 1px solid #f1dce0;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .ticket-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .ticket-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+        }
+
+        .ticket-item span:first-child {
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .ticket-item span:last-child {
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        .ticket-footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #f1dce0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 10px;
+            display: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- TELA 1: O CARDÁPIO -->
+    <div id="menu-screen">
+        <header>
+            <span class="badge">Convite Oficial ✨</span>
+            <h1 id="titulo-convite">Ei, vamos sair?</h1>
+            <p>Resolvi fazer algo diferente. Escolha como vai ser o nosso próximo date:</p>
+        </header>
+
+        <!-- Passo 1: Tipo de Date -->
+        <div class="step-section">
+            <div class="step-title">1. Qual date você prefere?</div>
+            <div class="options-grid" data-category="tipoDate">
+                <div class="option-card" data-value="Jantar 🍽️" data-precisa-comida="true">
+                    <span class="option-emoji">🍽️</span>
+                    <span class="option-label">Jantar</span>
+                </div>
+                <div class="option-card" data-value="Cinema 🎬" data-precisa-comida="false">
+                    <span class="option-emoji">🎬</span>
+                    <span class="option-label">Cinema</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 2 (Condicional): Só aparece se ela escolher Jantar -->
+        <div class="step-section" id="secao-comida">
+            <div class="step-title">2. O que vamos comer?</div>
+            <div class="options-grid" data-category="comida">
+                <div class="option-card" data-value="Comida Japonesa 🍣">
+                    <span class="option-emoji">🍣</span>
+                    <span class="option-label">Japa</span>
+                </div>
+                <div class="option-card" data-value="Hambúrguer Artesanal 🍔">
+                    <span class="option-emoji">🍔</span>
+                    <span class="option-label">Hambúrguer</span>
+                </div>
+                <div class="option-card" data-value="Pizza / Massa 🍕">
+                    <span class="option-emoji">🍕</span>
+                    <span class="option-label">Pizza / Massa</span>
+                </div>
+                <div class="option-card" data-value="Você escolhe o lugar 😉">
+                    <span class="option-emoji">😉</span>
+                    <span class="option-label">Surpresa sua</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo: Quando vai ser -->
+        <div class="step-section">
+            <div class="step-title" id="titulo-passo-dia">2. Quando fica melhor?</div>
+            <div class="options-grid" data-category="dia">
+                <div class="option-card" data-value="Sexta à noite 🌙">
+                    <span class="option-emoji">🌙</span>
+                    <span class="option-label">Sexta à noite</span>
+                </div>
+                <div class="option-card" data-value="Sábado ✨">
+                    <span class="option-emoji">✨</span>
+                    <span class="option-label">Sábado</span>
+                </div>
+                <div class="option-card" data-value="Domingo ☀️">
+                    <span class="option-emoji">☀️</span>
+                    <span class="option-label">Domingo</span>
+                </div>
+                <div class="option-card" data-value="A combinar 🗓️">
+                    <span class="option-emoji">🗓️</span>
+                    <span class="option-label">A combinar</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="error-msg" id="error-msg">Ei, escolhe todas as opções antes de confirmar! 😄</p>
+        <button class="btn-submit" onclick="gerarIngresso()">Confirmar meu pedido 💌</button>
+    </div>
+
+    <!-- TELA 2: O INGRESSO GERADO -->
+    <div id="ticket-screen">
+        <header>
+            <span class="badge">Pedido Confirmado 🎉</span>
+            <h1>Tá combinado!</h1>
+            <p>Seu ingresso oficial foi gerado. Agora é só me mandar no WhatsApp:</p>
+        </header>
+
+        <div class="ticket">
+            <div class="ticket-header">
+                <h2>🎟️ Vale-Encontro VIP</h2>
+            </div>
+            <div class="ticket-item">
+                <span>Date:</span>
+                <span id="res-tipo">-</span>
+            </div>
+            <div class="ticket-item" id="linha-ticket-comida">
+                <span>Menu:</span>
+                <span id="res-comida">-</span>
+            </div>
+            <div class="ticket-item">
+                <span>Quando:</span>
+                <span id="res-dia">-</span>
+            </div>
+            <div class="ticket-item">
+                <span>Valor:</span>
+                <span>100% por minha conta 😉</span>
+            </div>
+            <div class="ticket-footer">
+                "Válido para um ótimo momento juntos. Sem direito a cancelamento!"
+            </div>
+        </div>
+
+        <a id="whatsapp-link" href="#" target="_blank" class="btn-whatsapp">
+            Enviar escolhas no WhatsApp 💬
+        </a>
+
+        <button class="btn-back" onclick="voltarMenu()">Alterar minhas escolhas</button>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // PERSONALIZE AQUI ANTES DE PUBLICAR:
+    // ==========================================
+    const NOME_DELA = "";
+    const SEU_WHATSAPP = "5581987035155";
+    // ==========================================
+
+    if (NOME_DELA.trim() !== "") {
+        document.getElementById("titulo-convite").innerText = `Ei, ${NOME_DELA}, vamos sair?`;
+    }
+
+    const escolhas = {
+        tipoDate: null,
+        precisaComida: false,
+        comida: null,
+        dia: null
+    };
+
+    const secaoComida = document.getElementById('secao-comida');
+    const tituloPassoDia = document.getElementById('titulo-passo-dia');
+
+    document.querySelectorAll('.options-grid').forEach(grid => {
+        const category = grid.getAttribute('data-category');
+        const cards = grid.querySelectorAll('.option-card');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                
+                escolhas[category] = card.getAttribute('data-value');
+                document.getElementById('error-msg').style.display = 'none';
+
+                if (category === 'tipoDate') {
+                    const precisaComida = card.getAttribute('data-precisa-comida') === 'true';
+                    escolhas.precisaComida = precisaComida;
+
+                    if (precisaComida) {
+                        secaoComida.style.display = 'block';
+                        tituloPassoDia.innerText = '3. Quando fica melhor?';
+                    } else {
+                        secaoComida.style.display = 'none';
+                        tituloPassoDia.innerText = '2. Quando fica melhor?';
+                        escolhas.comida = null;
+                        secaoComida.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+                    }
+                }
+            });
+        });
+    });
+
+    function gerarIngresso() {
+        if (!escolhas.tipoDate || !escolhas.dia || (escolhas.precisaComida && !escolhas.comida)) {
+            document.getElementById('error-msg').style.display = 'block';
+            return;
+        }
+
+        document.getElementById('res-tipo').innerText = escolhas.tipoDate;
+        document.getElementById('res-dia').innerText = escolhas.dia;
+
+        let textoMensagem = `Pedido aceito! 👀\n\n` +
+                            `• *Date:* ${escolhas.tipoDate}\n`;
+
+        if (escolhas.precisaComida) {
+            document.getElementById('linha-ticket-comida').style.display = 'flex';
+            document.getElementById('res-comida').innerText = escolhas.comida;
+            textoMensagem += `• *Comida:* ${escolhas.comida}\n`;
+        } else {
+            document.getElementById('linha-ticket-comida').style.display = 'none';
+        }
+
+        textoMensagem += `• *Quando:* ${escolhas.dia}`;
+
+        const urlWhatsapp = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(textoMensagem)}`;
+        document.getElementById('whatsapp-link').href = urlWhatsapp;
+
+        document.getElementById('menu-screen').style.display = 'none';
+        document.getElementById('ticket-screen').style.display = 'block';
+    }
+
+    function voltarMenu() {
+        document.getElementById('ticket-screen').style.display = 'none';
+        document.getElementById('menu-screen').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
